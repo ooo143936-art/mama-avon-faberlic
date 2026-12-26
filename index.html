@@ -2,68 +2,74 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Avon и Faberlic — каталог товаров</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f4f1">
+  <meta name="description" content="Каталог Avon и Faberlic: косметика, уход и ароматы. Уточняйте цену и наличие у консультанта.">
+  <title>Каталог Avon и Faberlic</title>
   <style>
-    body {
-      margin: 0;
-      padding: 24px;
-      background: #10131b;
-      color: #f5f7ff;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    main { max-width: 800px; margin: 50px auto; }
-    h1 { font-size: clamp(42px, 8vw, 72px); }
-    p { color: #b8bfd0; line-height: 1.6; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin: 32px 0;
-    }
-    .card {
-      padding: 20px;
-      background: #191e2a;
-      border: 1px solid #303748;
-      border-radius: 16px;
-    }
-    .button {
-      display: inline-block;
-      margin: 8px;
-      padding: 14px 20px;
-      border-radius: 12px;
-      background: #8173ff;
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    @media (max-width: 600px) {
-      .cards { grid-template-columns: 1fr; }
-    }
+    :root{--ink:#302727;--muted:#766b68;--cream:#f8f4f1;--rose:#a54f66;--rose-dark:#7d354a;--card:#fff;--line:#eadfdb}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+    header{max-width:1080px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:800;font-size:18px;letter-spacing:.03em}.brand span{color:var(--rose)}
+    nav{display:flex;gap:20px}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:var(--rose)}
+    main{max-width:1080px;margin:auto;padding:30px 24px 60px}
+    .hero{padding:70px 28px;text-align:center;border-radius:26px;background:linear-gradient(135deg,#fff 0%,#f0dedf 100%);border:1px solid var(--line)}
+    .eyebrow{color:var(--rose-dark);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+    h1{font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-.045em;margin:18px 0}
+    .hero p{max-width:620px;margin:0 auto 26px;color:var(--muted);font-size:17px;line-height:1.65}
+    .button{display:inline-block;padding:14px 20px;border:0;border-radius:12px;background:var(--rose);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+    .button:hover{background:var(--rose-dark)}
+    section{margin-top:54px}.section-head{text-align:center;margin-bottom:22px}.section-head h2{margin:0 0 8px;font-size:30px;letter-spacing:-.03em}.section-head p{margin:0;color:var(--muted);line-height:1.5}
+    .brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .brand-card,.category{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+    .brand-card h3{margin:0 0 8px;font-size:24px}.brand-card p,.category p{margin:0;color:var(--muted);line-height:1.6}
+    .categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .category{padding:20px}.category .icon{font-size:26px;margin-bottom:12px}.category h3{font-size:17px;margin:0 0 7px}
+    .note{margin-top:18px;padding:15px 18px;border-radius:12px;background:#f0e5e2;color:#655956;line-height:1.55;font-size:14px}
+    .contact{padding:30px;text-align:center;background:#302727;color:white;border-radius:20px}.contact h2{margin:0 0 10px}.contact p{margin:0 auto 20px;color:#e3d8d5;line-height:1.6;max-width:560px}.contact .button{background:#d77d91;color:#261b1e}
+    footer{text-align:center;padding:25px;color:#8b817e;font-size:13px}
+    @media(max-width:700px){header{padding:18px 16px;flex-wrap:wrap}nav{gap:12px}nav a{font-size:12px}main{padding:18px 14px 40px}.hero{padding:48px 18px}.hero p{font-size:15px}.brands{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}section{margin-top:40px}.section-head h2{font-size:26px}}
+    @media(max-width:380px){.categories{grid-template-columns:1fr}.brand{font-size:15px}nav{width:100%;justify-content:space-between}}
   </style>
 </head>
 <body>
+  <header>
+    <div class="brand">КАТАЛОГ <span>КРАСОТЫ</span></div>
+    <nav aria-label="Разделы сайта"><a href="#brands">Бренды</a><a href="#catalog">Каталог</a><a href="#contact">Заказ</a></nav>
+  </header>
   <main>
-    <p>Каталог · Avon и Faberlic</p>
-    <h1>Красота и уход<br>на каждый день</h1>
-    <p>Косметика, ароматы и товары для дома Avon и Faberlic. Напишите, чтобы узнать наличие, цену и условия заказа.</p>
-    <a class="button" href="https://wa.me/77711608026?text=Здравствуйте%21%20Хочу%20узнать%20про%20товары%20Avon%20и%20Faberlic.">Написать в WhatsApp</a>
-    <section class="cards">
-      <div class="card">
-        <h2>🌸 Avon</h2>
-        <p>Косметика, ароматы и средства для ухода.</p>
-      </div>
-      <div class="card">
-        <h2>✨ Faberlic</h2>
-        <p>Товары для красоты, ухода и дома.</p>
-      </div>
-      <div class="card">
-        <h2>🎁 Помощь с выбором</h2>
-        <p>Напишите, что ищете, — подскажем по наличию и цене.</p>
+    <section class="hero">
+      <div class="eyebrow">Avon · Faberlic</div>
+      <h1>Красота и уход<br>в одном месте</h1>
+      <p>Помогу выбрать косметику, ароматы и товары для ухода. Напишите, чтобы узнать актуальную цену, наличие и условия заказа.</p>
+      <a class="button" href="https://wa.me/77711608026?text=Подскажите%2C%20пожалуйста%2C%20актуальный%20каталог%20Avon%20и%20Faberlic." target="_blank" rel="noopener">Спросить про каталог</a>
+    </section>
+    <section id="brands">
+      <div class="section-head"><h2>Любимые бренды</h2><p>Помощь с выбором и заказом товаров из каталога.</p></div>
+      <div class="brands">
+        <article class="brand-card"><h3>Avon</h3><p>Косметика, ароматы и средства для ухода. Спросите, что сейчас доступно.</p></article>
+        <article class="brand-card"><h3>Faberlic</h3><p>Товары для красоты, ухода и дома. Уточните актуальные предложения.</p></article>
       </div>
     </section>
-    <p>Заказы и вопросы — в WhatsApp</p>
+    <section id="catalog">
+      <div class="section-head"><h2>Что можно найти</h2><p>Категории для удобного выбора — ассортимент и цены уточняйте перед заказом.</p></div>
+      <div class="categories">
+        <article class="category"><div class="icon">🌸</div><h3>Ароматы</h3><p>Парфюмерия для разных случаев.</p></article>
+        <article class="category"><div class="icon">✨</div><h3>Косметика</h3><p>Средства для макияжа и ухода.</p></article>
+        <article class="category"><div class="icon">🧴</div><h3>Уход</h3><p>Для лица, тела и волос.</p></article>
+        <article class="category"><div class="icon">🏠</div><h3>Для дома</h3><p>Полезные товары для быта.</p></article>
+      </div>
+      <div class="note">Наличие, цены и сроки доставки могут меняться. Перед покупкой уточните детали у консультанта.</div>
+    </section>
+    <section class="contact" id="contact">
+      <h2>Помочь с заказом?</h2>
+      <p>Напишите в WhatsApp — подскажу по каталогу, цене и наличию.</p>
+      <a class="button" href="https://wa.me/77711608026?text=Здравствуйте%21%20Помогите%2C%20пожалуйста%2C%20выбрать%20товар%20Avon%20или%20Faberlic." target="_blank" rel="noopener">Написать в WhatsApp</a>
+    </section>
   </main>
+  <footer>Каталог товаров Avon и Faberlic · <span id="year"></span></footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
 </body>
 </html>
